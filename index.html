@@ -1,0 +1,227 @@
+<style>
+  /* Decorative images that ignore clicks and hovering */
+  .deco-visual {
+    pointer-events: none;
+    user-select: none;
+    max-width: 100%;
+  }
+  /* Clickable trigger images */
+  .trigger-img {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    max-width: 220px;
+  }
+  .trigger-img:hover {
+    transform: scale(1.04);
+  }
+  .trigger-img.is-playing {
+    outline: 3px solid #4CAF50;
+    border-radius: 8px;
+  }
+  /* Popup overlay & window */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.active {
+    display: flex;
+  }
+  .modal-box {
+    background: #ffffff;
+    color: #1a1a1a;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  /* Pages inside each popup */
+  .modal-page {
+    display: none;
+  }
+  .modal-page.active-page {
+    display: block;
+  }
+  .modal-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+  }
+  .modal-nav button {
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #f4f4f4;
+  }
+</style>
+<!-- 1. NON-INTERACTABLE VISUAL ELEMENT -->
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579476987150407/Screenshot_2026-12-01_223724.png?ex=6b11bba1&is=6b106a21&hm=badd1586ddbe7cb0a5c6c8ab674bd92f43fc04f56fa18e9e37570f66265f9bc9&format=webp&quality=lossless&width=488&height=640" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579477309984808/Screenshot_2026-12-01_224433.png?ex=6b11bba1&is=6b106a21&hm=46d0e3fd02b468155848c76241f749c79a18680483ea4d3d488d9bc54a26198c&format=webp&quality=lossless" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579477926412418/download_30.png?ex=6b11bba1&is=6b106a21&hm=2a59a65fb2797cf31d46cceb5c7400495c63162bce447048eca35e6726cc8106&format=webp&quality=lossless&width=640&height=640" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577581942063501312/download_10_2.png?ex=6b11bded&is=6b106c6d&hm=6243b3229acaddf51e5b0895d10ecdd530fa7bd1a634f0ff66afded3b278adc6&format=webp&quality=lossless" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577581942356836383/download_23_1.png?ex=6b11bded&is=6b106c6d&hm=3db2acbaeb18b568780de33fe428b2bf9753ecb0d4c2f64b7aaf27d00b7e25d8&format=webp&quality=lossless" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577581942688321586/winona_meadows_.png?ex=6b11bded&is=6b106c6d&hm=7f55a5e2ac5161966de4d3290e051b4e2bf56cb10fa75e923cbbf4d302391b95&format=webp&quality=lossless" alt="" class="deco-visual">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577581943095038002/download_13_1.png?ex=6b11bded&is=6b106c6d&hm=0a5715f281d694b8eb9b3af44ab7ebd7d3a155c9c30aab5fd669ad35c085500c&format=webp&quality=lossless" alt="" class="deco-visual">
+<!-- 2. IMAGES THAT OPEN MULTI-PAGE POPUPS -->
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579477616164864/Screenshot_2026-12-01_225525.png?ex=6b11bba1&is=6b106a21&hm=da6d2a2bd0aeb87b07cfd3e290e438b1fd214f9f85a1c57b5f4a3226a07b9038&format=webp&quality=lossless" alt="Open Source 1" class="trigger-img" onclick="openModal('modal-1')">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579478232600616/download_10.png?ex=6b11bba1&is=6b106a21&hm=2d79e37661bff2dc4b666998f17a0b47799b31ca719280b0a461d4d393b9c016&format=webp&quality=lossless" alt="Open Source 2" class="trigger-img" onclick="openModal('modal-2')">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1574648910230855751/download__10_-removebg-preview.png?ex=6b119e53&is=6b104cd3&hm=7ab0adba82cfe1eb21c300b2151eb6dd2302dad163fbd54f2b52eeb9744af6b5&format=webp&quality=lossless" alt="Open Source 3" class="trigger-img" onclick="openModal('modal-3')">
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577581943413801003/download_10_1.png?ex=6b11bded&is=6b106c6d&hm=54a867530d9d7e1bc464e3fb7db0ae93d3fcb6bd335e575256e92fe391d0b8b6&format=webp&quality=lossless" alt="Open Source 4" class="trigger-img" onclick="openModal('modal-4')">
+<!-- 3. TWO CLICKABLE MUSIC IMAGES -->
+<img src="track-2" alt="Play Walk Unafraid by First Aid Kit" class="trigger-img" onclick="toggleAudio('track-1', this)">
+<audio id="track-1" src="song1.mp3">
+</audio>
+<img src="https://media.discordapp.net/attachments/1318347569906188319/1577579476659871764/Screenshot_2026-12-01_221902.png?ex=6b11bba1&is=6b106a21&hm=637baac9c5de3b9adf98b1c0822ae97082b57dcd3b9d1e3a5d2b8c86fca19ac8&format=webp&quality=lossless" alt="Play El Condor Pasa (If I could) By Simon & Garfunkel" class="trigger-img" onclick="toggleAudio('track-2', this)">
+<audio id="track-2" src="song2.mp3">
+</audio>
+<!-- POPUP 1 (WITH 2 PAGES — COPY THIS BLOCK FOR MORE POPUPS) POEMS -->
+<div id="modal-1" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-1')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-1')">&times;</button>
+    <div class="modal-page active-page">
+      <h3>Source 1 — Page 1: Summary
+      </h3>
+      <p>Put your first page of memoir/source analysis here.
+      </p>
+    </div>
+    <div class="modal-page">
+      <h3>Source 1 — Page 2: Quote & Link
+      </h3>
+      <p>"Insert your quote here."
+      </p>
+      <a href="https://example.com" target="_blank">Read Full Article</a>
+    </div>
+    <div class="modal-nav">
+      <button onclick="changePage('modal-1', -1)">&larr; Previous</button>
+      <button onclick="changePage('modal-1', 1)">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+<!-- POPUP 2 SONG ANALYSIS -->
+<div id="modal-2" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-2')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-2')">&times;</button>
+    <div class="modal-page active-page">
+      <h3>Source 2 — Page 1
+      </h3>
+      <p>Put your second source info here.
+      </p>
+    </div>
+    <div class="modal-page">
+      <h3>Source 2 — Page 2
+      </h3>
+      <p>More analysis or media here.
+      </p>
+    </div>
+    <div class="modal-nav">
+      <button onclick="changePage('modal-2', -1)">&larr; Previous</button>
+      <button onclick="changePage('modal-2', 1)">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+<!-- POPUP 3 (WITH 2 PAGES — COPY THIS BLOCK FOR MORE POPUPS) ARTICLES -->
+<div id="modal-3" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-3')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-3')">&times;</button>
+    <div class="modal-page active-page">
+      <h3>Source 1 — Page 1: Summary
+      </h3>
+      <p>Put your first page of memoir/source analysis here.
+      </p>
+    </div>
+    <div class="modal-page">
+      <h3>Source 1 — Page 2: Quote & Link
+      </h3>
+      <p>"Insert your quote here."
+      </p>
+      <a href="https://example.com" target="_blank">Read Full Article</a>
+    </div>
+    <div class="modal-nav">
+      <button onclick="changePage('modal-3', -1)">&larr; Previous</button>
+      <button onclick="changePage('modal-3', 1)">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+<!-- POPUP 4 MAP -->
+<div id="modal-4" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-4')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-4')">&times;</button>
+    <div class="modal-page active-page">
+      <h3>Source 1 — Page 1: Summary
+      </h3>
+      <p>Put your first page of memoir/source analysis here.
+      </p>
+    </div>
+    <div class="modal-nav">
+    </div>
+  </div>
+</div>
+<script>
+  // Open popup and reset to page 1
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    const pages = modal.querySelectorAll('.modal-page');
+    pages.forEach((p, idx) => p.classList.toggle('active-page', idx === 0));
+    modal.classList.add('active');
+  }
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+  }
+  function closeOnBackdrop(event, modalId) {
+    if (event.target.id === modalId) closeModal(modalId);
+  }
+  // Flip forward or backward through pages inside a popup
+  function changePage(modalId, direction) {
+    const pages = Array.from(document.getElementById(modalId).querySelectorAll('.modal-page'));
+    let currentIndex = pages.findIndex(p => p.classList.contains('active-page'));
+    let nextIndex = currentIndex + direction;
+    if (nextIndex >= 0 && nextIndex < pages.length) {
+      pages[currentIndex].classList.remove('active-page');
+      pages[nextIndex].classList.add('active-page');
+    }
+  }
+  // Play/pause music on image click & pause the other track automatically
+  function toggleAudio(audioId, imgElement) {
+    const currentAudio = document.getElementById(audioId);
+    // Pause any other playing track so they don't overlap
+    document.querySelectorAll('audio').forEach(audio => {
+      if (audio.id !== audioId && !audio.paused) {
+        audio.pause();
+      }
+    }
+                                              );
+    document.querySelectorAll('.trigger-img').forEach(img => {
+      if (img !== imgElement) img.classList.remove('is-playing');
+    }
+                                                     );
+    if (currentAudio.paused) {
+      currentAudio.play();
+      imgElement.classList.add('is-playing');
+    }
+    else {
+      currentAudio.pause();
+      imgElement.classList.remove('is-playing');
+    }
+    // Remove highlight outline when track finishes naturally
+    currentAudio.onended = () => imgElement.classList.remove('is-playing');
+  }
+</script>
