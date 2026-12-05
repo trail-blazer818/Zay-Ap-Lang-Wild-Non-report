@@ -13,9 +13,9 @@
       padding: 0;
       width: 100vw;
       height: 100vh;
-      overflow: hidden; /* Locked to screen size not scrollable */
+      overflow: hidden;
       background-color: #4a2c18;
-      background-image: url('bd37bb2d6f4a8a6825c4cb9d8ab533dd.jpg'); /* <-- Replace with the full exact filename from GitHub */
+      background-image: url('bd37bb2d6f4a8a6825c4cb9d8ab533dd.jpg');
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
@@ -55,8 +55,6 @@
     }
 
     /* ================= LAYOUT ================= */
-
-    /* C1 & C2 */
     .pos-C1 {
       top: 4%;
       left: 3%;
@@ -71,8 +69,6 @@
       transform: rotate(3deg);
       z-index: 6;
     }
-
-    /* SN: Song Analysis (Pop-up 2)  */
     .pos-SN {
       top: 2%;
       left: 10%;
@@ -80,17 +76,13 @@
       transform: rotate(-30deg);
       z-index: 5;
     }
-
-    /* MP: Map (Pop-up 4) */
     .pos-MP {
       top: 6%;
       right: 5%;
-      width: 26%; 
+      width: 26%;
       transform: rotate(10deg);
       z-index: 6;
     }
-
-    /* MO: Money & coins (Non-interactable)  */
     .pos-MO {
       top: 27%;
       left: 28%;
@@ -98,8 +90,6 @@
       transform: rotate(-10deg);
       z-index: 6;
     }
-
-    /* PB: Poem Book (Pop-up 1) */
     .pos-PB {
       bottom: 4%;
       left: 4%;
@@ -107,8 +97,6 @@
       transform: rotate(-4deg);
       z-index: 7;
     }
-
-    /* NP: Newspaper (Pop-up 3)  */
     .pos-NP {
       top: 2%;
       left: 46%;
@@ -116,8 +104,6 @@
       transform: rotate(2deg);
       z-index: 5;
     }
-
-    /* KY: Keys (Non-interactable)  */
     .pos-KY {
       top: 37%;
       left: 58%;
@@ -125,8 +111,6 @@
       transform: rotate(8deg);
       z-index: 6;
     }
-
-        /* PL: Pack List Clipboard (Non-interactable)  */
     .pos-PL {
       bottom: 3%;
       left: 51%;
@@ -134,26 +118,20 @@
       transform: rotate(-2deg);
       z-index: 7;
     }
-
-    /* PE: Pens & Lighter (Non-interactable)  */
     .pos-PE {
       bottom: 28%;
       left: 44%;
       width: 36%;
       transform: rotate(-12deg);
-      z-index: 6
+      z-index: 6;
     }
-
-    /* MA: Mail (Non-interactable) */
     .pos-MA {
       top: 10%;
       left: 34%;
-      width: 17%; 
+      width: 17%;
       transform: rotate(-6deg);
       z-index: 5;
     }
-
-    /* PC: Pacific Crest Trail Book (Non-interactable) - Bottom-right */
     .pos-PC {
       bottom: 4%;
       right: 4%;
@@ -161,8 +139,6 @@
       transform: rotate(3deg);
       z-index: 7;
     }
-
-        /* CO: Compass (Non-interactable)  */
     .pos-CO {
       top: 25%;
       right: 4%;
@@ -234,7 +210,6 @@
 <body>
 
   <div class="desk-canvas">
-
     <!-- C1: Cassette One (Walk Unafraid) -->
     <img src="Screenshot 2026-12-01 221710.png" alt="Play Walk Unafraid" class="desk-item trigger-img pos-C1" onclick="toggleAudio('track-1', this)">
     <audio id="track-1" src="walk unafraid.mp3.mp3"></audio>
@@ -256,27 +231,13 @@
     <img src="download__10_-removebg-preview.png" alt="Open Newspaper" class="desk-item trigger-img pos-NP" onclick="openModal('modal-3')">
 
     <!-- NON-INTERACTABLE ELEMENTS -->
-    <!-- PL: Pack List -->
     <img src="Screenshot 2026-12-01 223724.png" alt="" class="desk-item deco-visual pos-PL">
-
-    <!-- PC: Pacific Crest Trail Book -->
     <img src="Screenshot 2026-12-01 224433.png" alt="" class="desk-item deco-visual pos-PC">
-
-    <!-- KY: Keys -->
     <img src="download (10) (2).png" alt="" class="desk-item deco-visual pos-KY">
-
-    <!-- MO: Money -->
     <img src="download (13) (1).png" alt="" class="desk-item deco-visual pos-MO">
-
-    <!-- PE: Pens & Lighter -->
     <img src="download (23) (1).png" alt="" class="desk-item deco-visual pos-PE">
-
-    <!-- MA: Mail -->
     <img src="download (30).png" alt="" class="desk-item deco-visual pos-MA">
-
-    <!-- CO: Compass -->
     <img src="— winona meadows_.png" alt="" class="desk-item deco-visual pos-CO">
-
   </div>
 
   <!-- POPUP 1 (PB): POEM BOOK -->
@@ -284,20 +245,40 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-1')">&times;</button>
       <div class="modal-page active-page">
-        <h3> Lost — Page 1</h3>
-        <h5> "By David Wagoner" </h5>
-        <blockquote> Stand still. The trees ahead and bushes beside youAre not lost. Wherever you are is called Here,And you must treat it as a powerful stranger,Must ask permission to know it and be known.The forest breathes. Listen. It answers,I have made this place around you.If you leave it, you may come back again, saying Here.No two trees are the same to Raven.No two branches are the same to Wren.If what a tree or a bush does is lost on you,You are surely lost. Stand still. The forest knowsWhere you are. You must let it find you. </blockquote>
-        <p> <sup> Next Page for Analysis </sup></p>
+        <h3>Lost — Page 1</h3>
+        <h5>By David Wagoner</h5>
+        <blockquote>
+          Stand still. The trees ahead and bushes beside you<br>
+          Are not lost. Wherever you are is called Here,<br>
+          And you must treat it as a powerful stranger,<br>
+          Must ask permission to know it and be known.<br>
+          The forest breathes. Listen. It answers,<br>
+          I have made this place around you.<br>
+          If you leave it, you may come back again, saying Here.<br>
+          No two trees are the same to Raven.<br>
+          No two branches are the same to Wren.<br>
+          If what a tree or a bush does is lost on you,<br>
+          You are surely lost. Stand still. The forest knows<br>
+          Where you are. You must let it find you.
+        </blockquote>
+        <p><sup>Next Page for Analysis</sup></p>
       </div>
       <div class="modal-page">
-        <h3> "Lost Analysis — Page 2" </h3>
-        <p>"In the memoir, WILD, Cheryl has put her life on pause almost, or just the time to reflect at where she is and where shes going. The PCT, while shes almost constantly moving, she has taken the time to be metaphorically still in this moment where she feels lost in her life.  To take a moment to process how she's feeling and what she's going through, to find herself on her life's journey. It links to the memoir in a way where physically she is not lost, but emotionally or mentally she feels that she is— where how the poem can refer to both physically or mentally" </pr><br><p> "'Here' is referred to as a powerful stranger, showing how its not something you know, but is important and can change how you move forward. It must be treated not as something to be conquered, but as something to approach with respect.  To be still is to meet 'Here' and consider and put effort in to it, it is an active presence. It connects to the memoir because it shows how Cheryl has to accept and know where she is, she must put effort into it." </pr><br><p> "The poem is related to how in moments of panic or stress, one must take the time to consider where they are and observe their surroundings. <i>"No two trees are the same to Raven. No two branches are the same to Wren"</i> </pr><br><p> "With a line like this, it says that one must look at the bigger image (Raven) but also look at the smaller details (Wren). Showing that orientation needs both broad awareness and attention to the finer details."</pr><br><p> "In WILD, Cheryl is feeling particularly lost in her life, and must go on a path considering how she got 'Here' and finding her footing after she understands where she is and how to move on. She must find a moment of calm and clarity in order to understand and find herself, similar to the poem."</p>
+        <h3>Lost Analysis — Page 2</h3>
+        <p>In the memoir, WILD, Cheryl has put her life on pause almost, or just the time to reflect at where she is and where shes going. The PCT, while shes almost constantly moving, she has taken the time to be metaphorically still in this moment where she feels lost in her life. To take a moment to process how she's feeling and what she's going through, to find herself on her life's journey. It links to the memoir in a way where physically she is not lost, but emotionally or mentally she feels that she is— where how the poem can refer to both physically or mentally.</p>
+        <p>'Here' is referred to as a powerful stranger, showing how its not something you know, but is important and can change how you move forward. It must be treated not as something to be conquered, but as something to approach with respect. To be still is to meet 'Here' and consider and put effort in to it, it is an active presence. It connects to the memoir because it shows how Cheryl has to accept and know where she is, she must put effort into it.</p>
+        <p>The poem is related to how in moments of panic or stress, one must take the time to consider where they are and observe their surroundings. <i>"No two trees are the same to Raven. No two branches are the same to Wren"</i></p>
+        <p>With a line like this, it says that one must look at the bigger image (Raven) but also look at the smaller details (Wren). Showing that orientation needs both broad awareness and attention to the finer details.</p>
+        <p>In WILD, Cheryl is feeling particularly lost in her life, and must go on a path considering how she got 'Here' and finding her footing after she understands where she is and how to move on. She must find a moment of calm and clarity in order to understand and find herself, similar to the poem.</p>
       </div>
       <div class="modal-page">
-        <h3> "I See Mountains in the Distance — Page 3" </h3>
-        <h5> "By Jennae Cecelia" </h5>
-        <blockquote> "I see mountains in the distance that I long to climb. But first I must pack up my fear and leave it behind." </blockquote>
-        <p> "Despite the brevity of this poem, it connects to Cheryl. The mountains represent not only her struggling emotions, but also her desire to get better. Its the physical work of reaching those points, and also the mental strain it takes to complete those."</pr> <br><p> ""But first I must pack up my fear and leave it behind." Throughout the memoir, she is constantly telling herself that she is not afraid in order to move on. Putting your doubts aside is incredibly important for beginning important things such as hiking physical and emotional mountains. "</pr><p> "Though, like many, she was too scared to admit that she was."</pr> <br>Three-quarters through the novel does Cheryl admit she's afraid, but also that its okay to be. This poem reveals that for beginning journeys, you must shed your worries or it will drag you down, but ultimately, at one point, you will have to take your fear with you and continue forward. And eventually, that fear lightens and climbing that mountain is easier.It shows a journey with fear, but also acceptance and resilience."</pr>
+        <h3>I See Mountains in the Distance — Page 3</h3>
+        <h5>By Jennae Cecelia</h5>
+        <blockquote>"I see mountains in the distance that I long to climb. But first I must pack up my fear and leave it behind."</blockquote>
+        <p>Despite the brevity of this poem, it connects to Cheryl. The mountains represent not only her struggling emotions, but also her desire to get better. Its the physical work of reaching those points, and also the mental strain it takes to complete those.</p>
+        <p>"But first I must pack up my fear and leave it behind." Throughout the memoir, she is constantly telling herself that she is not afraid in order to move on. Putting your doubts aside is incredibly important for beginning important things such as hiking physical and emotional mountains.</p>
+        <p>Though, like many, she was too scared to admit that she was.</p>
+        <p>Three-quarters through the novel does Cheryl admit she's afraid, but also that its okay to be. This poem reveals that for beginning journeys, you must shed your worries or it will drag you down, but ultimately, at one point, you will have to take your fear with you and continue forward. And eventually, that fear lightens and climbing that mountain is easier. It shows a journey with fear, but also acceptance and resilience.</p>
       </div>
       <div class="modal-nav">
         <button onclick="changePage('modal-1', -1)">&larr; Previous</button>
@@ -311,14 +292,21 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-2')">&times;</button>
       <div class="modal-page active-page">
-        <h3>"El Conodor Pasa (If I could) — Page 1"</h3>
-        <h5> "By Simon & Garfunkel" </h5>
-        <p>"The gentle guitar and whispery flute fits the vibe of the PCT, and is very folksy. The tone is mellow, almost mournful which reflects the emotional hardship which Cheryl faced. It begins with an anticipating plucking of strings, capturing the quiet anxiety which can take over entire moments  just by being an underlying feeling. Several guitar strings are played along with the plucking, giving this idea of solitude and wonder."</p><br><p>"<i>"I'd rather be a [x] than a [y]. Yes I would, If I only could, I surely would"</i> Gives the idea of taking control, action, and having freedom. The sparrow is something that soars with agility, while the snail is stuck on the ground moving slowly. The hammer is a symbol of being involved, making the changes."</p> <br><p> "These examples though, also insist that they might rather be the one to cause harm rather than the one to be harmed. As sparrows occasionally eat snails, and hammers are notorious for hitting nails."</p><br><p> <i>"Like the swan thats here and gone"</i> It also reflects the idea that Cheryl would prefer to leave and go when she likes, and someone who is stuck in place all the time (the man who is tied to the ground) is someone who is remarkably sad."</p><br><p>"<i>"I'd rather be a forest than a street"</i> has a quality that says that she'd rather be wild, and if she is to be difficult, it would be out of necessity rather out of needs or by what's expected of her from society. Its a similar comparison to sparrow and hammer, as a sparrow eats snails to live and the hammer hits usually out of industrial demands."</p><br><p>"<i>"I'd rather feel the earth beneath my feet"</i> says enough when literal, but also presents the notion that she'd rather be real and beautiful then something that society has conditioned her to be. Generally, the song is very "cowboy-ish" and has this atmosphere of stars in the middle of no where, of being free."</p>
+        <h3>El Condor Pasa (If I Could) — Page 1</h3>
+        <h5>By Simon &amp; Garfunkel</h5>
+        <p>The gentle guitar and whispery flute fits the vibe of the PCT, and is very folksy. The tone is mellow, almost mournful which reflects the emotional hardship which Cheryl faced. It begins with an anticipating plucking of strings, capturing the quiet anxiety which can take over entire moments just by being an underlying feeling. Several guitar strings are played along with the plucking, giving this idea of solitude and wonder.</p>
+        <p><i>"I'd rather be a [x] than a [y]. Yes I would, If I only could, I surely would"</i> Gives the idea of taking control, action, and having freedom. The sparrow is something that soars with agility, while the snail is stuck on the ground moving slowly. The hammer is a symbol of being involved, making the changes.</p>
+        <p>These examples though, also insist that they might rather be the one to cause harm rather than the one to be harmed. As sparrows occasionally eat snails, and hammers are notorious for hitting nails.</p>
+        <p><i>"Like the swan thats here and gone"</i> It also reflects the idea that Cheryl would prefer to leave and go when she likes, and someone who is stuck in place all the time (the man who is tied to the ground) is someone who is remarkably sad.</p>
+        <p><i>"I'd rather be a forest than a street"</i> has a quality that says that she'd rather be wild, and if she is to be difficult, it would be out of necessity rather out of needs or by what's expected of her from society. Its a similar comparison to sparrow and hammer, as a sparrow eats snails to live and the hammer hits usually out of industrial demands.</p>
+        <p><i>"I'd rather feel the earth beneath my feet"</i> says enough when literal, but also presents the notion that she'd rather be real and beautiful then something that society has conditioned her to be. Generally, the song is very "cowboy-ish" and has this atmosphere of stars in the middle of no where, of being free.</p>
       </div>
       <div class="modal-page">
-        <h3> "Walk Unafraid — Page 2"</h3>
-        <h5> "Cover by First Aid Kit" </h5>
-        <p>With the building notes and drums that create the floor as the vocals and violin raise, it creates a very hopeful mood— and translates well to the passage of exploration, resilience and fighting for change despite the odds, which reflects Cheryls journey very well. It also begins with <i>"Fearless was my middle name, but somewhere there I lost my way"</i> which also connects to how Cheryl felt as if she must return to who she was before her mothers death in order to feel complete again. </pr><br><p>"But over the journey,  <i>"How can I be What I want to be? When all I want to do is strip away These stilled constraints, And crush this charade, Shred this sad masquerade"</i> she realizes that in order to feel better again, that she cannot return to who she was, and instead must tear down the old notions of her old life, and create a new one."</pr><br><p>"This song is about encouraging someone to make a change, from carrying pain or difficult emotions.That even with the "bag of rocks" she carries, even the narrow path that everyone is expected to walk, that she will have the confidence to stumble and trip, to be courageous in the presence of doubt.That every day, it takes courage to continue and make change on this path which is already difficult— also with the expectation that you must seem fearless, and how bravery is about being able to admit that you're scared or struggling, and doing something about it, and moving on despite it.</p>
+        <h3>Walk Unafraid — Page 2</h3>
+        <h5>Cover by First Aid Kit</h5>
+        <p>With the building notes and drums that create the floor as the vocals and violin raise, it creates a very hopeful mood— and translates well to the passage of exploration, resilience and fighting for change despite the odds, which reflects Cheryls journey very well. It also begins with <i>"Fearless was my middle name, but somewhere there I lost my way"</i> which also connects to how Cheryl felt as if she must return to who she was before her mothers death in order to feel complete again.</p>
+        <p>But over the journey, <i>"How can I be What I want to be? When all I want to do is strip away These stilled constraints, And crush this charade, Shred this sad masquerade"</i> she realizes that in order to feel better again, that she cannot return to who she was, and instead must tear down the old notions of her old life, and create a new one.</p>
+        <p>This song is about encouraging someone to make a change, from carrying pain or difficult emotions. That even with the "bag of rocks" she carries, even the narrow path that everyone is expected to walk, that she will have the confidence to stumble and trip, to be courageous in the presence of doubt. That every day, it takes courage to continue and make change on this path which is already difficult— also with the expectation that you must seem fearless, and how bravery is about being able to admit that you're scared or struggling, and doing something about it, and moving on despite it.</p>
       </div>
       <div class="modal-nav">
         <button onclick="changePage('modal-2', -1)">&larr; Previous</button>
@@ -332,15 +320,18 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-3')">&times;</button>
       <div class="modal-page active-page">
-        <h3> "Lost on the Pacific Crest Trail: a 4,270 km survey of wilderness waste distribution and characteristics — Page 1" </h3>
-        <h5><a href= "https://pmc.ncbi.nlm.nih.gov/articles/PMC12959263/" target= _blank> Read the Article Here</a> </h5>
-        <p>"The study discovered that frequent trail waste included gear remains such as hiking pole ends and food packages. Strayed's memoir is well-known for her issues with her ill-fitting shoes, and occasionally failing gear or failing to use her gear properly. Such as her boots, inadvertently adding to the wilderness waste which was recorded. Similarly, they tracked how that near trailheads and places where the trail met the road, the amount of trash increased where as the remote parts of the trail remained basically pristine. This connects to Wild as she found peace in the backcountry of the trails, having some of her most reflective moments on the trail, while at stations, towns or near roads, facing significant more troubles or threats on top of her usual."</p> <br><p>"The researchers also had to skip the California Sierra Nevada section initially due to record -breaking snowpack. This exactly mirrors one of Cheryl's most considerable obstacles in Wild, where significant snow levels in the Sierras force her to bypass a massive stretch of the trail , and cover the skipped miles by hiking Oregon."</p> <br><p>"While more about the physical adversaries of hiking, it shows how the modern experience of the trail isn't too far off from Strayed's hike, and that many of the problems back then are still formidable now."</p>
+        <h3>Lost on the Pacific Crest Trail: a 4,270 km survey of wilderness waste distribution and characteristics — Page 1</h3>
+        <h5><a href="https://nih.gov" target="_blank">Read the Article Here</a></h5>
+        <p>The study discovered that frequent trail waste included gear remains such as hiking pole ends and food packages. Strayed's memoir is well-known for her issues with her ill-fitting shoes, and occasionally failing gear or failing to use her gear properly. Such as her boots, inadvertently adding to the wilderness waste which was recorded. Similarly, they tracked how that near trailheads and places where the trail met the road, the amount of trash increased where as the remote parts of the trail remained basically pristine. This connects to Wild as she found peace in the backcountry of the trails, having some of her most reflective moments on the trail, while at stations, towns or near roads, facing significant more troubles or threats on top of her usual.</p>
+        <p>The researchers also had to skip the California Sierra Nevada section initially due to record-breaking snowpack. This exactly mirrors one of Cheryl's most considerable obstacles in Wild, where significant snow levels in the Sierras force her to bypass a massive stretch of the trail, and cover the skipped miles by hiking Oregon.</p>
+        <p>While more about the physical adversaries of hiking, it shows how the modern experience of the trail isn't too far off from Strayed's hike, and that many of the problems back then are still formidable now.</p>
       </div>
       <div class="modal-page">
-        <h3>"Ecopsychology: How Immersion in Nature Benefits Your Health — Page 2"</h3>
-        <h5><a href= "https://e360.yale.edu/features/ecopsychology-how-immersion-in-nature-benefits-your-health " target= _blank> Read the  Article Here</a></h5>
-        <p>"Following multiple different interviews and citing several studies, this article covers how over the years there has been a growing research base regarding how being in nature helps lower aggression, improve mode, reduce anxiety, and improve immune health so long as they're safe, and get two hours out a week. The article explains that nature allows people to shift from stressed focus to a relaxed, broader awareness."</p> <br><p> "The entire novelty of Wild is how she's recovering emotionally and finding herself on the trail. It relates to how the environment that you're in and how it interacts with you and you with it, affects your well-being and recovery.  For Strayed, trading the straining pressures of her personal life for the repeating focus of walking miles of desert and forest, lets her mind rest and proper assess herself."</p> <br><p> "Cheryl, in Wild, often comments on the landscape and while it felt nature would be working against her, but one cannot assume that she would've reached the same conclusions about her life and develop as much as she did if she did not face hardship on the trail and be away from urban areas in order to interpret her state.</p>
-        <a href="https://example.com" target="_blank">Read Full Article</a>
+        <h3>Ecopsychology: How Immersion in Nature Benefits Your Health — Page 2</h3>
+        <h5><a href="https://yale.edu" target="_blank">Read the Article Here</a></h5>
+        <p>Following multiple different interviews and citing several studies, this article covers how over the years there has been a growing research base regarding how being in nature helps lower aggression, improve mood, reduce anxiety, and improve immune health so long as they're safe, and get two hours out a week. The article explains that nature allows people to shift from stressed focus to a relaxed, broader awareness.</p>
+        <p>The entire novelty of Wild is how she's recovering emotionally and finding herself on the trail. It relates to how the environment that you're in and how it interacts with you and you with it, affects your well-being and recovery. For Strayed, trading the straining pressures of her personal life for the repeating focus of walking miles of desert and forest, lets her mind rest and properly assess herself.</p>
+        <p>Cheryl, in Wild, often comments on the landscape and while it felt nature would be working against her, one cannot assume that she would've reached the same conclusions about her life and develop as much as she did if she did not face hardship on the trail and be away from urban areas in order to interpret her state.</p>
       </div>
       <div class="modal-nav">
         <button onclick="changePage('modal-3', -1)">&larr; Previous</button>
@@ -349,13 +340,13 @@
     </div>
   </div>
 
-  <!-- POPUP 4 (MA): MAP -->
+  <!-- POPUP 4 (MP): MAP -->
   <div id="modal-4" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-4')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-4')">&times;</button>
       <div class="modal-page active-page">
-        <h3>Cheryl Strayeds Path along the PCT </h3>
-        <img src:"article-0-1658CE9F000005DC-905_306x504.jpg">
+        <h3>Cheryl Strayed's Path along the PCT</h3>
+        <img src="article-0-1658CE9F000005DC-905_306x504.jpg" alt="Cheryl Strayed's PCT Route Map" style="max-width: 100%; display: block; margin: 0 auto;">
       </div>
     </div>
   </div>
