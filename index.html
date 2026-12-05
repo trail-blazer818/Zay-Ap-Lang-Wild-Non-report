@@ -54,43 +54,43 @@
       border-radius: 8px;
     }
 
-    /* ================= EXACT LAYOUT FROM YOUR SKETCH ================= */
+    /* ================= LAYOUT ================= */
 
-    /* C1 & C2: Equal-size cassettes stacked top-left */
+    /* C1 & C2 */
     .pos-C1 {
       top: 4%;
       left: 3%;
-      width: 13%;
+      width: 15%;
       transform: rotate(-8deg);
       z-index: 6;
     }
     .pos-C2 {
       top: 21%;
       left: 3.5%;
-      width: 13%;
+      width: 15%;
       transform: rotate(3deg);
       z-index: 6;
     }
 
-    /* SN: Song Analysis (Pop-up 2) - Top-left next to cassettes */
+    /* SN: Song Analysis (Pop-up 2)  */
     .pos-SN {
       top: 4%;
       left: 18%;
-      width: 19%;
+      width: 25%;
       transform: rotate(230deg);
       z-index: 5;
     }
 
-    /* MA (Mail) 
-    .pos-MA {
-     top: 17%;
-      left: 34%;
-      width: 9%;
-      transform: rotate(-6deg);
+    /* MP: Map (Pop-up 4) */
+    .pos-MP {
+      top: 6%;
+      right: 5%;
+      width: 26%; 
+      transform: rotate(10deg);
       z-index: 6;
     }
 
-    /* MO: Money & coins (Non-interactable) - Below SN / Map */
+    /* MO: Money & coins (Non-interactable)  */
     .pos-MO {
       top: 33%;
       left: 28%;
@@ -99,65 +99,65 @@
       z-index: 6;
     }
 
-    /* PB: Poem Book (Pop-up 1) - Bottom-left */
+    /* PB: Poem Book (Pop-up 1) */
     .pos-PB {
       bottom: 4%;
       left: 4%;
-      width: 28%;
+      width: 40%;
       transform: rotate(-4deg);
       z-index: 7;
     }
 
-    /* NP: Newspaper (Pop-up 3) - Top-center */
+    /* NP: Newspaper (Pop-up 3)  */
     .pos-NP {
       top: 5%;
       left: 46%;
-      width: 20%;
+      width: 40%;
       transform: rotate(2deg);
       z-index: 5;
     }
 
-    /* KY: Keys (Non-interactable) - Below NP */
+    /* KY: Keys (Non-interactable)  */
     .pos-KY {
-      top: 30%;
+      top: 37%;
       left: 58%;
-      width: 9%;
+      width: 11%;
       transform: rotate(8deg);
       z-index: 6;
     }
 
-    /* PE: Pens & Lighter (Non-interactable) - Center-bottom left of Pack List */
+    /* PE: Pens & Lighter (Non-interactable)  */
     .pos-PE {
       bottom: 24%;
       left: 44%;
-      width: 7%;
+      width: 34%;
       transform: rotate(-12deg);
       z-index: 6;
     }
 
-    /* PL: Pack List Clipboard (Non-interactable) - Bottom center-right */
+    /* PL: Pack List Clipboard (Non-interactable)  */
     .pos-PL {
       bottom: 4%;
       left: 51%;
-      width: 19%;
+      width: 27%;
       transform: rotate(-2deg);
       z-index: 7;
     }
 
-    /* MP (Pop-up 3) - Top-right */
-    .pos-MP {
-      top: 6%;
-      right: 5%;
-      width: 19%;
-      transform: rotate(10deg);
+    /* MA: Mail (Non-interactable) */
+    .pos-MA {
+      top: 16%;
+      left: 34%;
+      width: 24%; 
+      transform: rotate(-6deg);
       z-index: 5;
     }
 
-    /* CO: Compass (Non-interactable) - Below Mail on right */
+    /* CO: Compass (Non-interactable)  */
     .pos-CO {
       top: 34%;
       right: 6%;
-      width: 8%;
+      width: 16%;
       transform: rotate(-5deg);
       z-index: 6;
     }
@@ -166,7 +166,7 @@
     .pos-PC {
       bottom: 4%;
       right: 4%;
-      width: 20%;
+      width: 18%;
       transform: rotate(3deg);
       z-index: 7;
     }
@@ -246,7 +246,7 @@
     <!-- SN: Song Analysis (Pop-up 2) -->
     <img src="download (10).png" alt="Open Song Analysis" class="desk-item trigger-img pos-SN" onclick="openModal('modal-2')">
 
-    <!-- MP (Map): Pop-up 4 -->
+    <!-- MP: Map (Pop-up 4) -->
     <img src="download (10) (1).png" alt="Open Map" class="desk-item trigger-img pos-MP" onclick="openModal('modal-4')">
 
     <!-- PB: Poem Book (Pop-up 1) -->
