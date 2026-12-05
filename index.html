@@ -1,43 +1,147 @@
+CODE!!
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AP Lang Memoir Project</title>
+  <title>AP Lang Interactive Desk</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      padding: 20px;
-      font-family: sans-serif;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #4a2c18;
+      background-image: url('wood background.jpg)
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
     }
 
-    /* Decorative images that ignore clicks and hovering */
+    /* Responsive Desk Canvas matching your sketch */
+    .desk-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 10;
+      min-height: 620px;
+    }
+
+    /* Shared item styling with realistic desk drop-shadow */
+    .desk-item {
+      position: absolute;
+      filter: drop-shadow(4px 8px 10px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    /* Non-interactable decorative elements */
     .deco-visual {
       pointer-events: none;
       user-select: none;
-      max-width: 100%;
     }
 
-    /* Clickable trigger images */
+    /* Clickable trigger items */
     .trigger-img {
       cursor: pointer;
-      transition: transform 0.2s ease;
-      max-width: 220px;
     }
     .trigger-img:hover {
-      transform: scale(1.04);
+      transform: scale(1.05) !important;
+      filter: drop-shadow(6px 12px 14px rgba(0, 0, 0, 0.7));
+      z-index: 20;
     }
     .trigger-img.is-playing {
-      outline: 3px solid #4CAF50;
+      outline: 3px solid #76ff03;
       border-radius: 8px;
     }
 
-    /* Popup overlay & window */
+    /* --- EXACT POSITIONS FROM YOUR SKETCH --- */
+    /* Top-Left: Open Song Notes (Popup 2: Song Analysis) */
+    .pos-song-notes {
+      top: 5%;
+      left: 5%;
+      width: 24%;
+      transform: rotate(-6deg);
+      z-index: 5;
+    }
+
+    /* Top-Right: Two Cassette Tapes (Clickable Audio) */
+    .pos-cassette-1 {
+      top: 5%;
+      right: 22%;
+      width: 15%;
+      transform: rotate(-10deg);
+      z-index: 6;
+    }
+    .pos-cassette-2 {
+      top: 7%;
+      right: 5%;
+      width: 15%;
+      transform: rotate(8deg);
+      z-index: 6;
+    }
+
+
+    .pos-poems-list {
+      top: 33%;
+      left: 34%;
+      width: 21%;
+      transform: rotate(-2deg);
+      z-index: 7;
+    
+    }
+
+    /* Bottom-Left: PCT Book */
+    .pos-pct-book {
+      bottom: 5%;
+      left: 7%;
+      width: 22%;
+      transform: rotate(-4deg);
+      z-index: 6;
+    }
+
+    /* Bottom-Right: Folded Map (Popup 4: Map) */
+    .pos-map {
+      bottom: 5%;
+      right: 6%;
+      width: 24%;
+      transform: rotate(5deg);
+      z-index: 6;
+    }
+
+
+    /* Hopefully the news (Pop up 3: Articles)
+   .pos-news {
+      top: 18%;
+      right: 14%;
+      width: 18%;
+      transform: rotate(12deg);
+      z-index: 7;
+
+    /* Decorative Desk Trinkets scattered per your sketch */
+    .pos-deco-1 { top: 34%; right: 14%; width: 18%; transform: rotate(12deg); z-index: 7;
+    .pos-deco-2 { top: 26%; right: 26%; width: 10%; transform: rotate(-5deg); z-index: 4; }
+    .pos-deco-3 { bottom: 26%; right: 27%; width: 7%; z-index: 8; }
+    .pos-deco-4 { bottom: 12%; right: 32%; width: 8%; z-index: 8; }
+    .pos-deco-5 { top: 18%; left: 32%; width: 11%; transform: rotate(4deg); z-index: 3; }
+    .pos-deco-6 { bottom: 8%; left: 33%; width: 12%; transform: rotate(-3deg); z-index: 4; }
+
+    /* --- POPUP OVERLAY & WINDOW --- */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       z-index: 9999;
       align-items: center;
       justify-content: center;
@@ -47,28 +151,30 @@
       display: flex;
     }
     .modal-box {
-      background: #ffffff;
+      background: #fdfaf3;
       color: #1a1a1a;
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
       border-radius: 12px;
-      padding: 24px;
+      padding: 28px;
       position: relative;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      border: 1px solid #d8cfc0;
     }
     .modal-close {
       position: absolute;
       top: 12px;
       right: 16px;
-      font-size: 24px;
+      font-size: 26px;
       background: none;
       border: none;
       cursor: pointer;
     }
-
-    /* Pages inside each popup */
     .modal-page {
       display: none;
+      line-height: 1.6;
     }
     .modal-page.active-page {
       display: block;
@@ -76,42 +182,47 @@
     .modal-nav {
       display: flex;
       justify-content: space-between;
-      margin-top: 20px;
-      padding-top: 12px;
+      margin-top: 22px;
+      padding-top: 14px;
       border-top: 1px solid #ddd;
     }
     .modal-nav button {
       padding: 8px 16px;
       cursor: pointer;
       border-radius: 6px;
-      border: 1px solid #333;
-      background: #f4f4f4;
+      border: 1px solid #444;
+      background: #efe9dc;
+      font-family: inherit;
     }
   </style>
 </head>
 <body>
 
+
   <!-- 1. NON-INTERACTABLE VISUAL ELEMENTS (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 223724.png" alt="" class="deco-visual">
-  <img src="Screenshot 2026-12-01 224433.png" alt="" class="deco-visual">
-  <img src="download (30).png" alt="" class="deco-visual">
-  <img src="download (10) (2).png" alt="" class="deco-visual">
-  <img src="download (23) (1).png" alt="" class="deco-visual">
-  <img src="— winona meadows_.png" alt="" class="deco-visual">
-  <img src="download (13) (1).png" alt="" class="deco-visual">
+  <img src="Screenshot 2026-12-01 223724.png" alt="" class="deco-visual-1">
+  <img src="Screenshot 2026-12-01 224433.png" alt="" class="deco-visual-2">
+  <img src="download (30).png" alt="" class="deco-visual-3">
+  <img src="download (10) (2).png" alt="" class="deco-visual-4">
+  <img src="download (23) (1).png" alt="" class="deco-visual-5">
+  <img src="— winona meadows_.png" alt="" class="deco-visual-6">
+  <img src="download (13) (1).png" alt="" class="deco-visual-7">
+
 
   <!-- 2. IMAGES THAT OPEN MULTI-PAGE POPUPS (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 225525.png" alt="Open Poems" class="trigger-img" onclick="openModal('modal-1')">
-  <img src="download (10).png" alt="Open Song Analysis" class="trigger-img" onclick="openModal('modal-2')">
-  <img src="download__10_-removebg-preview.png" alt="Open Articles" class="trigger-img" onclick="openModal('modal-3')">
-  <img src="download (10) (1).png" alt="Open Map" class="trigger-img" onclick="openModal('modal-4')">
+  <img src="Screenshot 2026-12-01 225525.png" alt="Open Poems" class="desk-item trigger-img pos-poems" onclick="openModal('modal-1')">
+  <img src="download (10).png" alt="Open Song Analysis" class="desk-item trigger-img pos-song-notes" onclick="openModal('modal-2')">
+  <img src="download__10_-removebg-preview.png" alt="Open Articles" class="class="desk-item trigger-img pos-news" onclick="openModal('modal-3')">
+  <img src="download (10) (1).png" alt="Open Map" class="desk-item trigger-img pos-map" onclick="openModal('modal-4')">
+
 
   <!-- 3. TWO CLICKABLE MUSIC IMAGES (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 221710.png" alt="Play Walk Unafraid by First Aid Kit" class="trigger-img" onclick="toggleAudio('track-1', this)">
-  <audio id="track-1" src="walk unafraid.mp3.mp3"></audio>
+  <img src="Screenshot 2026-12-01 221710.png" alt="Play Walk Unafraid" class="desk-item trigger-img pos-cassette-1" onclick="toggleAudio('track-1', this)">
+    <audio id="track-1" src="walk unafraid.mp3.mp3"></audio>
 
-  <img src="Screenshot 2026-12-01 221902.png" alt="Play El Condor Pasa by Simon & Garfunkel" class="trigger-img" onclick="toggleAudio('track-2', this)">
-  <audio id="track-2" src="el condor pasa.mp3.mp3"></audio>
+<img src="Screenshot 2026-12-01 221902.png" alt="Play El Condor Pasa" class="desk-item trigger-img pos-cassette-2" onclick="toggleAudio('track-2', this)">
+    <audio id="track-2" src="el condor pasa.mp3.mp3"></audio>
+
 
   <!-- POPUP 1: POEMS -->
   <div id="modal-1" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-1')">
