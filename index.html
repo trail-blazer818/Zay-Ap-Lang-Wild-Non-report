@@ -1,8 +1,3 @@
-CODE!!
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,130 +8,170 @@ CODE!!
     * {
       box-sizing: border-box;
     }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden; /* Locked to screen size, not scrollable */
       background-color: #4a2c18;
-      background-image: url('wood background.jpg)
-      background-size: cover;
+      background-image: url('bd37bb2d6f4a8a6825c4cb9d8ab533dd.jpg'); /* <-- Replace with the full exact filename from GitHub */
+      background-size: 100% 100%;
       background-position: center;
-      background-attachment: fixed;
+      background-repeat: no-repeat;
       font-family: Georgia, serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
     }
 
-    /* Responsive Desk Canvas matching your sketch */
     .desk-canvas {
       position: relative;
-      width: 100%;
-      max-width: 1100px;
-      aspect-ratio: 16 / 10;
-      min-height: 620px;
+      width: 100vw;
+      height: 100vh;
     }
 
-    /* Shared item styling with realistic desk drop-shadow */
     .desk-item {
       position: absolute;
       filter: drop-shadow(4px 8px 10px rgba(0, 0, 0, 0.55));
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    /* Non-interactable decorative elements */
+    /* Non-interactable items */
     .deco-visual {
       pointer-events: none;
       user-select: none;
     }
 
-    /* Clickable trigger items */
+    /* Clickable items */
     .trigger-img {
       cursor: pointer;
     }
     .trigger-img:hover {
       transform: scale(1.05) !important;
-      filter: drop-shadow(6px 12px 14px rgba(0, 0, 0, 0.7));
-      z-index: 20;
+      filter: drop-shadow(6px 12px 14px rgba(0, 0, 0, 0.75));
+      z-index: 30;
     }
     .trigger-img.is-playing {
       outline: 3px solid #76ff03;
       border-radius: 8px;
     }
 
-    /* --- EXACT POSITIONS FROM YOUR SKETCH --- */
-    /* Top-Left: Open Song Notes (Popup 2: Song Analysis) */
-    .pos-song-notes {
-      top: 5%;
-      left: 5%;
-      width: 24%;
-      transform: rotate(-6deg);
+    /* ================= EXACT LAYOUT FROM YOUR SKETCH ================= */
+
+    /* C1 & C2: Equal-size cassettes stacked top-left */
+    .pos-C1 {
+      top: 4%;
+      left: 3%;
+      width: 13%;
+      transform: rotate(-8deg);
+      z-index: 6;
+    }
+    .pos-C2 {
+      top: 21%;
+      left: 3.5%;
+      width: 13%;
+      transform: rotate(3deg);
+      z-index: 6;
+    }
+
+    /* SN: Song Analysis (Pop-up 2) - Top-left next to cassettes */
+    .pos-SN {
+      top: 4%;
+      left: 18%;
+      width: 16%;
+      transform: rotate(4deg);
       z-index: 5;
     }
 
-    /* Top-Right: Two Cassette Tapes (Clickable Audio) */
-    .pos-cassette-1 {
-      top: 5%;
-      right: 22%;
-      width: 15%;
+    /* MA (Map - Pop-up 4) - Small folded map tucked right of SN */
+    .pos-MAP {
+      top: 16%;
+      left: 34%;
+      width: 9%;
+      transform: rotate(-6deg);
+      z-index: 6;
+    }
+
+    /* MO: Money & coins (Non-interactable) - Below SN / Map */
+    .pos-MO {
+      top: 33%;
+      left: 28%;
+      width: 12%;
       transform: rotate(-10deg);
       z-index: 6;
     }
-    .pos-cassette-2 {
-      top: 7%;
-      right: 5%;
-      width: 15%;
+
+    /* PB: Poem Book (Pop-up 1) - Bottom-left */
+    .pos-PB {
+      bottom: 4%;
+      left: 4%;
+      width: 28%;
+      transform: rotate(-4deg);
+      z-index: 7;
+    }
+
+    /* NP: Newspaper (Pop-up 3) - Top-center */
+    .pos-NP {
+      top: 5%;
+      left: 46%;
+      width: 20%;
+      transform: rotate(2deg);
+      z-index: 5;
+    }
+
+    /* KY: Keys (Non-interactable) - Below NP */
+    .pos-KY {
+      top: 30%;
+      left: 58%;
+      width: 9%;
       transform: rotate(8deg);
       z-index: 6;
     }
 
+    /* PE: Pens & Lighter (Non-interactable) - Center-bottom left of Pack List */
+    .pos-PE {
+      bottom: 24%;
+      left: 44%;
+      width: 7%;
+      transform: rotate(-12deg);
+      z-index: 6;
+    }
 
-    .pos-poems-list {
-      top: 33%;
-      left: 34%;
-      width: 21%;
+    /* PL: Pack List Clipboard (Non-interactable) - Bottom center-right */
+    .pos-PL {
+      bottom: 4%;
+      left: 51%;
+      width: 19%;
       transform: rotate(-2deg);
       z-index: 7;
-    
     }
 
-    /* Bottom-Left: PCT Book */
-    .pos-pct-book {
-      bottom: 5%;
-      left: 7%;
-      width: 22%;
-      transform: rotate(-4deg);
-      z-index: 6;
+    /* MA (Mail - Non-interactable) - Top-right */
+    .pos-MAIL {
+      top: 6%;
+      right: 5%;
+      width: 19%;
+      transform: rotate(10deg);
+      z-index: 5;
     }
 
-    /* Bottom-Right: Folded Map (Popup 4: Map) */
-    .pos-map {
-      bottom: 5%;
+    /* CO: Compass (Non-interactable) - Below Mail on right */
+    .pos-CO {
+      top: 34%;
       right: 6%;
-      width: 24%;
-      transform: rotate(5deg);
+      width: 8%;
+      transform: rotate(-5deg);
       z-index: 6;
     }
 
-
-    /* Hopefully the news (Pop up 3: Articles)
-   .pos-news {
-      top: 18%;
-      right: 14%;
-      width: 18%;
-      transform: rotate(12deg);
+    /* PC: Pacific Crest Trail Book (Non-interactable) - Bottom-right */
+    .pos-PC {
+      bottom: 4%;
+      right: 4%;
+      width: 20%;
+      transform: rotate(3deg);
       z-index: 7;
+    }
 
-    /* Decorative Desk Trinkets scattered per your sketch */
-    .pos-deco-1 { top: 34%; right: 14%; width: 18%; transform: rotate(12deg); z-index: 7;
-    .pos-deco-2 { top: 26%; right: 26%; width: 10%; transform: rotate(-5deg); z-index: 4; }
-    .pos-deco-3 { bottom: 26%; right: 27%; width: 7%; z-index: 8; }
-    .pos-deco-4 { bottom: 12%; right: 32%; width: 8%; z-index: 8; }
-    .pos-deco-5 { top: 18%; left: 32%; width: 11%; transform: rotate(4deg); z-index: 3; }
-    .pos-deco-6 { bottom: 8%; left: 33%; width: 12%; transform: rotate(-3deg); z-index: 4; }
-
-    /* --- POPUP OVERLAY & WINDOW --- */
+    /* ================= POPUP OVERLAY & WINDOW ================= */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -198,43 +233,63 @@ CODE!!
 </head>
 <body>
 
+  <div class="desk-canvas">
 
-  <!-- 1. NON-INTERACTABLE VISUAL ELEMENTS (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 223724.png" alt="" class="deco-visual-1">
-  <img src="Screenshot 2026-12-01 224433.png" alt="" class="deco-visual-2">
-  <img src="download (30).png" alt="" class="deco-visual-3">
-  <img src="download (10) (2).png" alt="" class="deco-visual-4">
-  <img src="download (23) (1).png" alt="" class="deco-visual-5">
-  <img src="— winona meadows_.png" alt="" class="deco-visual-6">
-  <img src="download (13) (1).png" alt="" class="deco-visual-7">
-
-
-  <!-- 2. IMAGES THAT OPEN MULTI-PAGE POPUPS (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 225525.png" alt="Open Poems" class="desk-item trigger-img pos-poems" onclick="openModal('modal-1')">
-  <img src="download (10).png" alt="Open Song Analysis" class="desk-item trigger-img pos-song-notes" onclick="openModal('modal-2')">
-  <img src="download__10_-removebg-preview.png" alt="Open Articles" class="class="desk-item trigger-img pos-news" onclick="openModal('modal-3')">
-  <img src="download (10) (1).png" alt="Open Map" class="desk-item trigger-img pos-map" onclick="openModal('modal-4')">
-
-
-  <!-- 3. TWO CLICKABLE MUSIC IMAGES (Exact GitHub filenames) -->
-  <img src="Screenshot 2026-12-01 221710.png" alt="Play Walk Unafraid" class="desk-item trigger-img pos-cassette-1" onclick="toggleAudio('track-1', this)">
+    <!-- C1: Cassette One (Walk Unafraid) -->
+    <img src="Screenshot 2026-12-01 221710.png" alt="Play Walk Unafraid" class="desk-item trigger-img pos-C1" onclick="toggleAudio('track-1', this)">
     <audio id="track-1" src="walk unafraid.mp3.mp3"></audio>
 
-<img src="Screenshot 2026-12-01 221902.png" alt="Play El Condor Pasa" class="desk-item trigger-img pos-cassette-2" onclick="toggleAudio('track-2', this)">
+    <!-- C2: Cassette Two (El Condor Pasa) -->
+    <img src="Screenshot 2026-12-01 221902.png" alt="Play El Condor Pasa" class="desk-item trigger-img pos-C2" onclick="toggleAudio('track-2', this)">
     <audio id="track-2" src="el condor pasa.mp3.mp3"></audio>
 
+    <!-- SN: Song Analysis (Pop-up 2) -->
+    <img src="download (10).png" alt="Open Song Analysis" class="desk-item trigger-img pos-SN" onclick="openModal('modal-2')">
 
-  <!-- POPUP 1: POEMS -->
+    <!-- MA (Map): Pop-up 4 -->
+    <img src="download (10) (1).png" alt="Open Map" class="desk-item trigger-img pos-MAP" onclick="openModal('modal-4')">
+
+    <!-- PB: Poem Book (Pop-up 1) -->
+    <img src="Screenshot 2026-12-01 225525.png" alt="Open Poem Book" class="desk-item trigger-img pos-PB" onclick="openModal('modal-1')">
+
+    <!-- NP: Newspaper (Pop-up 3) -->
+    <img src="download__10_-removebg-preview.png" alt="Open Newspaper" class="desk-item trigger-img pos-NP" onclick="openModal('modal-3')">
+
+    <!-- NON-INTERACTABLE ELEMENTS -->
+    <!-- PL: Pack List -->
+    <img src="Screenshot 2026-12-01 223724.png" alt="" class="desk-item deco-visual pos-PL">
+
+    <!-- PC: Pacific Crest Trail Book -->
+    <img src="Screenshot 2026-12-01 224433.png" alt="" class="desk-item deco-visual pos-PC">
+
+    <!-- KY: Keys -->
+    <img src="download (10) (2).png" alt="" class="desk-item deco-visual pos-KY">
+
+    <!-- MO: Money -->
+    <img src="download (13) (1).png" alt="" class="desk-item deco-visual pos-MO">
+
+    <!-- PE: Pens & Lighter -->
+    <img src="download (23) (1).png" alt="" class="desk-item deco-visual pos-PE">
+
+    <!-- MA: Mail -->
+    <img src="download (30).png" alt="" class="desk-item deco-visual pos-MAIL">
+
+    <!-- CO: Compass -->
+    <img src="— winona meadows_.png" alt="" class="desk-item deco-visual pos-CO">
+
+  </div>
+
+  <!-- POPUP 1 (PB): POEM BOOK -->
   <div id="modal-1" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-1')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-1')">&times;</button>
       <div class="modal-page active-page">
-        <h3>Poems — Page 1: Summary</h3>
-        <p>Put your first page of memoir/poem analysis here.</p>
+        <h3>Poem Book — Page 1</h3>
+        <p>Add your poem analysis here.</p>
       </div>
       <div class="modal-page">
-        <h3>Poems — Page 2: Quote &amp; Link</h3>
-        <p>"Insert your quote here."</p>
+        <h3>Poem Book — Page 2</h3>
+        <p>"Add your quote here."</p>
         <a href="https://example.com" target="_blank">Read Full Poem</a>
       </div>
       <div class="modal-nav">
@@ -244,17 +299,17 @@ CODE!!
     </div>
   </div>
 
-  <!-- POPUP 2: SONG ANALYSIS -->
+  <!-- POPUP 2 (SN): SONG ANALYSIS -->
   <div id="modal-2" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-2')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-2')">&times;</button>
       <div class="modal-page active-page">
         <h3>Song Analysis — Page 1</h3>
-        <p>Put your song analysis here.</p>
+        <p>Add your song analysis here.</p>
       </div>
       <div class="modal-page">
         <h3>Song Analysis — Page 2</h3>
-        <p>More lyric connections or media here.</p>
+        <p>Add more lyric connections here.</p>
       </div>
       <div class="modal-nav">
         <button onclick="changePage('modal-2', -1)">&larr; Previous</button>
@@ -263,20 +318,18 @@ CODE!!
     </div>
   </div>
 
-  <!-- POPUP 3: ARTICLES -->
+  <!-- POPUP 3 (NP): NEWSPAPER -->
   <div id="modal-3" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-3')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-3')">&times;</button>
       <div class="modal-page active-page">
-        <h3>Lost on the Pacific Crest Trail: a 4,270 km survey of wilderness waste distribution and characteristics</h3>
-        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12959263/" target="_blank"> Read the article
-        <p>The study discovered that frequent trail waste included gear remains such as hiking pole ends and food packages. Strayed's memoir is well-known for her issues with her ill-fitting shoes, and occasionally failing gear or failing to use her gear properly. Such as her boots, inadvertently adding to the wilderness waste which was recorded. Similarly, they tracked how that near trailheads and places where the trail met the road, the amount of trash increased where as the remote parts of the trail remained basically pristine. This connects to Wild as she found peace in the backcountry of the trails, having some of her most reflective moments on the trail, while at stations, towns or near roads, facing significant more troubles or threats on top of her usual.<br>The researchers also had to skip the California Sierra Nevada section initially due to record -breaking snowpack. This exactly mirrors one of Cheryl's most considerable obstacles in Wild, where significant snow levels in the Sierras force her to bypass a massive stretch of the trail , and cover the skipped miles by hiking Oregon. <br> While more about the physical adversaries of hiking, it shows how the modern experience of the trail isn't too far off from Strayed's hike, and that many of the problems back then are still formidable now.</p>
+        <h3>Newspaper — Page 1</h3>
+        <p>Add your news article analysis here.</p>
       </div>
       <div class="modal-page">
-        <h3>"Ecopsychology: How Immersion in Nature Benefits Your Health" </h3>
-        <a href="https://e360.yale.edu/features/ecopsychology-how-immersion-in-nature-benefits-your-health" target=_blank:> Read the article
-        <p>"Following multiple different interviews and citing several studies, this article covers how over the years there has been a growing research base regarding how being in nature helps lower aggression, improve mode, reduce anxiety, and improve immune health so long as they're safe, and get two hours out a week. The article explains that nature allows people to shift from stressed focus to a relaxed, broader awareness. <br>The entire novelty of Wild is how she's recovering emotionally and finding herself on the trail. It relates to how the environment that you're in and how it interacts with you and you with it, affects your well-being and recovery.  For Strayed, trading the straining pressures of her personal life for the repeating focus of walking miles of desert and forest, lets her mind rest and proper assess herself. <br>Cheryl, in Wild, often comments on the landscape and while it felt nature would be working against her, but one cannot assume that she would've reached the same conclusions about her life and develop as much as she did if she did not face hardship on the trail and be away from urban areas in order to interpret her state."</p>
-        <a href="https://example.com" target="_blank">Read the Article</a>
+        <h3>Newspaper — Page 2</h3>
+        <p>"Add your news quote here."</p>
+        <a href="https://example.com" target="_blank">Read Full Article</a>
       </div>
       <div class="modal-nav">
         <button onclick="changePage('modal-3', -1)">&larr; Previous</button>
@@ -285,14 +338,13 @@ CODE!!
     </div>
   </div>
 
-  <!-- POPUP 4: MAP -->
+  <!-- POPUP 4 (MA): MAP -->
   <div id="modal-4" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-4')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('modal-4')">&times;</button>
       <div class="modal-page active-page">
         <h3>Map — Overview</h3>
-        <img src= "article-0-1658CE9F000005DC-905_306x504.jpg">
-        <p> <i> Cheryl Strayeds path along the PCT. </i></p>
+        <p>Add your map analysis here.</p>
       </div>
     </div>
   </div>
